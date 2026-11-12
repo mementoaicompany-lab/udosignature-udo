@@ -4,7 +4,7 @@ from visitor_widget import widget
 from urllib.parse import urlparse
 from html import escape
 import json,shutil,re,hashlib
-from seo_support import enrich,faq_html
+from seo_support import enrich,faq_html,summary_html,sources_html
 R=Path(__file__).resolve().parent; C=json.loads((R/'site.config.json').read_text()); P=json.loads((R/'pages.json').read_text()); D=R/'docs'; BASE=C['baseUrl']; PREFIX=urlparse(BASE).path
 if D.exists():shutil.rmtree(D)
 D.mkdir();shutil.copytree(R/'assets',D/'assets')
@@ -36,7 +36,9 @@ for route,p in P.items():
    return tag[:-1]+f' width="{w}" height="{h}">'
   body=re.sub(r'<img\b[^>]*>',add_image_size,body)
   editorial=json.loads((R/'seo.content.json').read_text())
+  body=body.replace('{{SEO_SUMMARY}}',summary_html(editorial.get(route,{})))
   body=body.replace('{{SEO_FAQ}}',faq_html(editorial.get(route,{}).get('faq',[])))
+  body=body.replace('{{SEO_SOURCES}}',sources_html(editorial.get(route,{}),p))
   extra=f'<link rel="stylesheet" href="{asset("visitor-count.css")}"><script src="{asset("visitor-count.js")}" defer></script>'
   if '{{MAP}}' in body:
    from map_builder import render_map

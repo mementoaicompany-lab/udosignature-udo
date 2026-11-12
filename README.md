@@ -56,3 +56,12 @@
 - 저장소 차단/DNT/로컬 미리보기/404는 읽기만 합니다. 브라우저 Web Locks와 로컬 저장소로 중복을 줄이며 Firebase ETag 조건부 쓰기로 동시 갱신 충돌을 재시도합니다. 응답 유실은 무조건 재시도하지 않아 이중 집계를 피합니다. 장애 시 일부 방문이 누락될 수 있습니다.
 - Firebase에는 날짜와 총계 3개 필드만 보관합니다. 인증정보·개인 식별자·방문 URL을 저장하지 않습니다. 브라우저 저장소 초기화·다른 기기·의도적 호출까지 막는 인증 기반 분석 도구는 아니므로 수치는 참고용입니다.
 - `assets/visitor-count.js`, `assets/visitor-count.css`, `visitor_widget.py`가 이 기능의 원본입니다. 수정 후 빌드합니다. 데이터가 없으면 첫 실제 방문부터 집계하고 통신 실패는 ‘—’로 표시합니다.
+
+## 2026-11-12 SEO·답변형 검색 보강
+
+- 작업 체크아웃: `/Users/kimjiwon/Documents/Codex/2026-09-20/seo-udosignature-1-https-mementoaicompany-lab/work/seo-geo-20261112/udosignature-udo`. 이 저장소만 `udo.udosignature.com`에 배포합니다.
+- 기존 검색 허용 5페이지에 질문 의도별 짧은 답변, 실제 본문과 일치하는 Q&A, 관광 정보의 출처와 민간 브랜드 작성 주체를 추가했습니다. `seo.content.json`이 요약·Q&A·출처의 원본이며 `seo_support.py`가 HTML과 JSON-LD를 만듭니다.
+- 여행지 선택 표와 기존 코스·이동수단 비교를 사용합니다. 예약·대여·렌트 같은 표현별 페이지를 양산하지 않으며 차량의 가격·좌석·면허 상세 안내는 코코나라의 전기차·스쿠터 페이지로 연결합니다.
+- VisitJeju 우도 안내를 2026-11-12 확인했습니다. 페이지의 `updatedAt`과 sitemap `lastmod`는 본문을 실제 수정한 5페이지만 갱신했습니다. `site.config.json`의 기존 자료 확인일과 방문 집계 시작일은 변경하지 않았습니다.
+- 배시간 모듈·월별 참고표·방문 집계·기존 고객 안내는 유지합니다. 월별 배시간은 선박 운영사의 확정 운항표가 아니며 당일 항구 확인을 안내합니다.
+- `python3 build.py`, `python3 scripts/check.py`, `node scripts/check-ferry.cjs`, `assets/*.js`의 `node --check`를 실행합니다. Q&A는 검색 결과나 AI 답변의 인용·상위노출을 보장하지 않습니다.
